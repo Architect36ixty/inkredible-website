@@ -163,6 +163,7 @@ def create_app(test_config: dict | None = None) -> Flask:
         CONTACT_ADDRESS=os.getenv("CONTACT_ADDRESS", "").strip(),
         RATELIMIT_STORAGE_URI=os.getenv("RATELIMIT_STORAGE_URI", "memory://"),
         RATELIMIT_HEADERS_ENABLED=True,
+        RATELIMIT_DEFAULT=["200 per day", "50 per hour"],
         SEND_FILE_MAX_AGE_DEFAULT=timedelta(days=1),
     )
     if test_config:
@@ -174,12 +175,7 @@ def create_app(test_config: dict | None = None) -> Flask:
     db.init_app(app)
     mail.init_app(app)
     csrf.init_app(app)
-    limiter.init_app(
-        app,
-        default_limits=["200 per day", "50 per hour"],
-        storage_uri=app.config["RATELIMIT_STORAGE_URI"],
-        headers_enabled=app.config["RATELIMIT_HEADERS_ENABLED"],
-    )
+    limiter.init_app(app)
 
     logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
     app.logger.setLevel(os.getenv("LOG_LEVEL", "INFO").upper())
