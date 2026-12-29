@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-24 bg-slate-50">
+  <div class="max-w-2xl mx-auto px-4 text-center">
+    <p class="text-sm font-bold tracking-widest uppercase text-cyan-800">Error {{ error_code }}</p>
+    <h1 class="mt-4 text-4xl font-extrabold text-inkdark">{{ heading }}</h1>
+    <p class="mt-4 text-lg text-slate-600">{{ message }}</p>
+    <a class="mt-8 inline-flex items-center justify-center rounded-lg bg-inkdark px-8 py-3 font-semibold text-white hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-inkcyan focus-visible:ring-offset-2" href="{{ url_for('index') }}">Return home</a>
+  </div>
+</section>
+{% endblock %}

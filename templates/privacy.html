@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="py-16 bg-white">
+  <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 prose">
+    <p class="text-sm font-semibold tracking-widest uppercase text-cyan-800">Website notice</p>
+    <h1 class="text-4xl font-extrabold text-inkdark mt-3 mb-6">Privacy Notice</h1>
+    <div class="rounded-lg bg-amber-50 border border-amber-200 p-4 text-amber-950 text-sm mb-8">
+      <strong>Publication checklist:</strong> This is a working privacy-notice template. Before relying on it as the company's POPIA notice, confirm the Information Officer, legal basis, recipients, retention periods, hosting locations and contact details with the responsible person or legal adviser.
+    </div>
+    <p class="text-slate-600 leading-relaxed">Inkredible Text (Pty) Ltd ("Inkredible Text", "we" or "us") respects the privacy of people who use this website. This notice explains how information submitted through the website contact form is handled.</p>
+    <h2 class="text-2xl font-bold text-inkdark mt-8 mb-3">Information we collect</h2>
+    <p class="text-slate-600 leading-relaxed">When you submit an enquiry, we may collect your name, email address, company or organisation, optional telephone number, message, submission time and technical information needed to protect the service from abuse.</p>
+    <h2 class="text-2xl font-bold text-inkdark mt-8 mb-3">Why we use it</h2>
+    <p class="text-slate-600 leading-relaxed">We use enquiry information to respond to requests, assess prospective work, maintain business records, secure the website and meet applicable legal obligations. Do not submit special personal information or confidential material through this general enquiry form.</p>
+    <h2 class="text-2xl font-bold text-inkdark mt-8 mb-3">Storage and service providers</h2>
+    <p class="text-slate-600 leading-relaxed">Website enquiries are stored in the application's configured database. Where email notifications are configured, relevant enquiry details are also sent to the company's nominated mailbox through its email provider. The hosting, database and email providers may process information on our behalf. Their identities, locations and contractual safeguards must be confirmed before publication.</p>
+    <h2 class="text-2xl font-bold text-inkdark mt-8 mb-3">Retention and security</h2>
+    <p class="text-slate-600 leading-relaxed">We apply access controls and technical safeguards appropriate to the service. Enquiry records should be retained only for an approved business or legal retention period and securely deleted when no longer required. The responsible person must set and document that period.</p>
+    <h2 class="text-2xl font-bold text-inkdark mt-8 mb-3">Your rights and contact</h2>
+    <p class="text-slate-600 leading-relaxed">Depending on applicable law, you may request access to or correction or deletion of personal information, object to certain processing, or raise a concern with the Information Regulator. To make a privacy request, contact the company's appointed Information Officer using the confirmed contact details below.</p>
+    <p class="text-slate-600 leading-relaxed mt-4"><strong>Responsible party:</strong> Inkredible Text (Pty) Ltd<br>
+      {% if company_registration %}<strong>Registration number:</strong> {{ company_registration }}<br>{% else %}<strong>Registration number:</strong> To be added before publication<br>{% endif %}
+      <strong>Information Officer:</strong> To be designated<br>
+      <strong>Privacy contact:</strong> {% if contact_email %}<a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %}To be added before publication{% endif %}</p>
+    <p class="text-sm text-slate-500 mt-8">Last reviewed: 29 December 2026. Update this date when this notice is approved or materially changed.</p>
+  </article>
+</section>
+{% endblock %}
