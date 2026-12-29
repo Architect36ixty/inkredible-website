@@ -33,7 +33,7 @@ from wtforms.validators import DataRequired, Email, Length, Optional, Regexp
 db = SQLAlchemy()
 mail = Mail()
 csrf = CSRFProtect()
-limiter = Limiter()
+limiter = Limiter(get_remote_address)
 
 PAGE_META = {
     "index": (
@@ -176,7 +176,6 @@ def create_app(test_config: dict | None = None) -> Flask:
     csrf.init_app(app)
     limiter.init_app(
         app,
-        key_func=get_remote_address,
         default_limits=["200 per day", "50 per hour"],
         storage_uri=app.config["RATELIMIT_STORAGE_URI"],
         headers_enabled=app.config["RATELIMIT_HEADERS_ENABLED"],
