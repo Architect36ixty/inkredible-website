@@ -11,6 +11,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
+from dotenv import load_dotenv
+
+# Keep local development compatible with a project .env file.
+load_dotenv()
+
 from flask import (
     Flask, Response, flash, jsonify, redirect, render_template, request, url_for
 )
@@ -28,6 +33,7 @@ from wtforms.validators import DataRequired, Email, Length, Optional, Regexp
 db = SQLAlchemy()
 mail = Mail()
 csrf = CSRFProtect()
+limiter = Limiter()
 
 PAGE_META = {
     "index": (
@@ -168,9 +174,9 @@ def create_app(test_config: dict | None = None) -> Flask:
     db.init_app(app)
     mail.init_app(app)
     csrf.init_app(app)
-    limiter = Limiter(
-        get_remote_address,
-        app=app,
+    limiter.init_app(
+        app,
+        key_func=get_remote_address,
         default_limits=["200 per day", "50 per hour"],
         storage_uri=app.config["RATELIMIT_STORAGE_URI"],
         headers_enabled=app.config["RATELIMIT_HEADERS_ENABLED"],
