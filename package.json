@@ -1,0 +1,11 @@
+{
+  "name": "inkredible-text-website-assets",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "node scripts/build_css.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "4.1.10"
+  }
+}
