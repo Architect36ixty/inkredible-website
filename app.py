@@ -136,11 +136,23 @@ def create_app(test_config: dict | None = None) -> Flask:
             "SECRET_KEY is required. Generate a random value and set it in the hosting provider's environment."
         )
 
+    database_url = os.getenv("DATABASE_URL", "").strip()
+    if not database_url and not test_config and os.getenv("APP_ENV", "production").lower() == "production":
+        raise RuntimeError(
+            "DATABASE_URL is required in production. Configure the Supabase PostgreSQL "
+            "session-pooler URL in the hosting provider's environment."
+        )
+
+    database_uri = _database_uri()
+    engine_options = {"pool_pre_ping": True, "pool_recycle": 300}
+    if database_uri.startswith("postgresql+psycopg://"):
+        engine_options["connect_args"] = {"sslmode": "require", "connect_timeout": 10}
+
     app.config.update(
         SECRET_KEY=secret_key or "test-only-secret-do-not-use-in-production",
-        SQLALCHEMY_DATABASE_URI=_database_uri(),
+        SQLALCHEMY_DATABASE_URI=database_uri,
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
-        SQLALCHEMY_ENGINE_OPTIONS={"pool_pre_ping": True},
+        SQLALCHEMY_ENGINE_OPTIONS=engine_options,
         MAX_CONTENT_LENGTH=16 * 1024,
         WTF_CSRF_TIME_LIMIT=timedelta(hours=2),
         SESSION_COOKIE_SECURE=True,
@@ -417,8 +429,8 @@ def create_app(test_config: dict | None = None) -> Flask:
             message="The site could not complete that request. Please try again shortly.",
         ), 500
 
-    with app.app_context():
-        db.create_all()
+    # Schema changes are managed by versioned Supabase migrations. Do not run
+    # db.create_all() on production startup: the web role intentionally has no DDL privileges.
 
     return app
 
