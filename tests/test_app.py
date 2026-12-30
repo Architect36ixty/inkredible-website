@@ -3,6 +3,7 @@ import os
 import pytest
 
 os.environ.setdefault("SECRET_KEY", "test-secret-for-automated-tests")
+os.environ.setdefault("APP_ENV", "development")
 
 
 @pytest.fixture()
@@ -127,3 +128,15 @@ def test_csrf_protection_rejects_post_without_token(tmp_path):
         "consent": "y",
     })
     assert response.status_code == 400
+
+
+
+def test_production_requires_database_url(monkeypatch):
+    from app import create_app
+
+    monkeypatch.setenv("APP_ENV", "production")
+    monkeypatch.setenv("SECRET_KEY", "production-secret-for-test")
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+    with pytest.raises(RuntimeError, match="DATABASE_URL is required in production"):
+        create_app()
