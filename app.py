@@ -136,7 +136,7 @@ def create_app(test_config: dict | None = None) -> Flask:
             "SECRET_KEY is required. Generate a random value and set it in the hosting provider's environment."
         )
 
-    app_env = os.getenv("APP_ENV", "development").strip().lower()
+    app_env = os.getenv("APP_ENV", "production").strip().lower()
     database_url = os.getenv("DATABASE_URL", "").strip()
     if app_env == "production" and not database_url:
         raise RuntimeError(
